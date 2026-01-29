@@ -1,0 +1,108 @@
+@font-face {
+    font-family: 'workSans';
+    src: url(assets/fonts/WorkSans-VariableFont_wght.ttf);
+}
+:root{
+    --purple: rgb(153, 73, 196);
+    --lightPurple:hsl(275, 100%, 97%);
+    --midPurple:hsl(292, 16%, 49%);
+    --darkPurple:rgb(47, 21, 51);
+}
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    font-family: 'workSans';
+}
+.universal-size{
+    font-size: 1rem;
+}
+body{
+    background-image: url(assets/images/background-pattern-desktop.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-color: var(--lightPurple);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.faq-container{
+    background-color: white;
+    max-width: 40%;
+    padding: 2rem 2rem 2rem 2rem ;
+    border-radius: 1em;
+    box-shadow: 0px 0px 2rem hsla(292, 42%, 14%, 0.2) ;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.faq-container .faq-header{
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+.faq-container .faq-header .faq-title{
+    font-size: 3.5rem;
+    color: var(--darkPurple);
+}
+.faq-container  .faq-content .faq-section:not(:last-child){
+    border-bottom: 2px solid var(--lightPurple);
+}
+.faq-content .faq-section .faq-contentHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0 1rem 0;
+    cursor: pointer;
+}
+.faq-section .faq-contentHeader .faq-question{
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+.faq-section .faq-contentHeader .faq-question:hover{
+    color: var(--purple);
+}
+.faq-section .faq-contentHeader .icons{
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+.faq-section .faq-contentHeader .icons>*{
+    position: absolute;
+    transition: 0.3s ease-in-out;
+}
+.faq-contentHeader .icons .minus{
+    opacity: 0;
+}
+
+.faq-content .faq-section .accordion-animation{
+    color: var(--midPurple);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease, padding-bottom 0.5s ease ;
+}
+.faq-content .faq-section .faq-accordion{
+    padding-bottom: 1rem;
+}
+@media (max-width: 375px) {
+    body{
+        background-image: url(assets/images/background-pattern-mobile.svg);
+    }
+    .faq-container{
+        max-width: 20rem;
+    }
+    .faq-container .faq-header{
+        gap: 1rem;
+        align-items: center;
+    }
+   .faq-container .faq-header img{
+        height: 1.5rem;
+    }
+    .faq-container .faq-header .faq-title{
+        font-size: 2rem;
+    }
+    .faq-section .faq-contentHeader .faq-question{
+        max-width: 20ch;
+    }
+}
